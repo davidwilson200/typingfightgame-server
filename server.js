@@ -225,6 +225,16 @@ function checkWinCondition(roomId) {
     }
 }
 
+
+// Keeps Render free tier awake — pings itself every 10 minutes
+const SELF_URL = process.env.RENDER_EXTERNAL_URL;
+if (SELF_URL) {
+  setInterval(() => {
+    fetch(`${SELF_URL}/`)
+      .then(() => console.log("Keep-alive ping sent"))
+      .catch((err) => console.log("Keep-alive failed:", err.message));
+  }, 10 * 60 * 1000);
+}
 // ---------------------------------------------------------------------------
 // Start server
 // ---------------------------------------------------------------------------
